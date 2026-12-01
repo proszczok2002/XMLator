@@ -309,7 +309,9 @@ try {
         Fail 'Windows nie ustawił wybranego układu partycji na pendrivie.' 'Windows could not apply the selected partition style to the USB drive.'
     }
     if ($uefi) {
-        $partition = New-Partition -InputObject $disk -Size $partitionSize -AssignDriveLetter -ErrorAction Stop
+        # Windows Setup needs to mount the FAT32 volume to find the image and answer file.
+        $partition = New-Partition -InputObject $disk -Size $partitionSize -AssignDriveLetter `
+            -GptType '{ebd0a0a2-b9e5-4433-87c0-68b6b72699c7}' -ErrorAction Stop
         $partition | Format-Volume -FileSystem FAT32 @formatLabel -Confirm:$false -Force -ErrorAction Stop | Out-Null
     } else {
         $partition = New-Partition -InputObject $disk -UseMaximumSize -AssignDriveLetter -MbrType IFS -IsActive -ErrorAction Stop
@@ -351,11 +353,8 @@ try {
         }
     }
     Verify-Volume $letter $disk $partition
-    Send-Line 'PROGRESS Boot'
-    if ($uefi) {
-        # Copy using the Basic Data partition's drive letter, then mark it as an EFI System Partition.
-        $partition | Set-Partition -GptType '{c12a7328-f81f-11d2-ba4b-00a0c93ec93b}' -ErrorAction Stop | Out-Null
-    } else {
+    if (-not $uefi) {
+        Send-Line 'PROGRESS Boot'
         $output = & $bootsect /nt60 ($letter + ':') /mbr
         if ($LASTEXITCODE -ne 0) {
             Fail 'Nie udało się zapisać kodu rozruchowego BIOS. {0}' 'Could not write the BIOS boot code. {0}' ($output -join ' ')

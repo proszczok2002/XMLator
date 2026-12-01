@@ -5,8 +5,8 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>1.0.7</Version>
-    <InformationalVersion>1.07</InformationalVersion>
+    <Version>1.0.8</Version>
+    <InformationalVersion>1.08</InformationalVersion>
     <ApplicationIcon>assets\XMLator.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AllowedReferenceRelatedFileExtensions>.pdb</AllowedReferenceRelatedFileExtensions>

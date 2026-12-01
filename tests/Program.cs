@@ -1925,11 +1925,11 @@ internal static class Checks
             ("on-target", "Gpt", "WRITE", ""),
             ("missing-efi", "Gpt", "WRITE", ""),
             ("conflicting-extra", "Gpt", "WRITE", ""),
-            ("corrupt-extra", "Gpt", "WRITE", "clear,initialize-GPT,format-FAT32"),
-            ("gpt", "Gpt", "WRITE", "clear,initialize-GPT,format-FAT32,type-{c12a7328-f81f-11d2-ba4b-00a0c93ec93b}"),
-            ("gpt-dism", "Gpt", "WRITE", "clear,initialize-GPT,format-FAT32,type-{c12a7328-f81f-11d2-ba4b-00a0c93ec93b}"),
+            ("corrupt-extra", "Gpt", "WRITE", "clear,initialize-GPT,type-{ebd0a0a2-b9e5-4433-87c0-68b6b72699c7},format-FAT32"),
+            ("gpt", "Gpt", "WRITE", "clear,initialize-GPT,type-{ebd0a0a2-b9e5-4433-87c0-68b6b72699c7},format-FAT32"),
+            ("gpt-dism", "Gpt", "WRITE", "clear,initialize-GPT,type-{ebd0a0a2-b9e5-4433-87c0-68b6b72699c7},format-FAT32"),
             ("mbr", "Mbr", "WRITE", "clear,initialize-MBR,format-NTFS,bootsect"),
-            ("auto-mbr", "Gpt", "WRITE", "clear,convert-GPT,format-FAT32,type-{c12a7328-f81f-11d2-ba4b-00a0c93ec93b}"),
+            ("auto-mbr", "Gpt", "WRITE", "clear,convert-GPT,type-{ebd0a0a2-b9e5-4433-87c0-68b6b72699c7},format-FAT32"),
             ("empty-mbr", "Mbr", "WRITE", "format-NTFS,bootsect")
         })
         {

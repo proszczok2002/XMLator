@@ -45,8 +45,9 @@ function Set-Disk($InputObject, $PartitionStyle, $ErrorAction) {
     Trace-Step "convert-$PartitionStyle"
     $InputObject.PartitionStyle = $PartitionStyle
 }
-function New-Partition($InputObject, $Size, $MbrType, [switch]$AssignDriveLetter, [switch]$UseMaximumSize, [switch]$IsActive, $ErrorAction) {
+function New-Partition($InputObject, $Size, $MbrType, $GptType, [switch]$AssignDriveLetter, [switch]$UseMaximumSize, [switch]$IsActive, $ErrorAction) {
     if ($MbrType -and (-not $IsActive -or $MbrType -ne 'IFS')) { throw 'Invalid BIOS partition' }
+    if ($GptType) { Trace-Step "type-$GptType" }
     [pscustomobject]@{ DriveLetter = $letter; PartitionNumber = 1 }
 }
 function Format-Volume { param([Parameter(ValueFromPipeline)]$Partition, $FileSystem, $NewFileSystemLabel, [switch]$Confirm, [switch]$Force)

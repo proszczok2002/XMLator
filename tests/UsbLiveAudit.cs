@@ -149,9 +149,10 @@ internal static class UsbLiveAudit
             $volume = $p[0] | Get-Volume
             $gpt = $disk.PartitionStyle -eq 'GPT'
             if ($gpt) {
-                if ($volume.FileSystem -ne 'FAT32' -or $p[0].GptType -ne '{c12a7328-f81f-11d2-ba4b-00a0c93ec93b}') { throw 'Wrong UEFI partition type.' }
+                if ($volume.FileSystem -ne 'FAT32' -or $p[0].GptType -ne '{ebd0a0a2-b9e5-4433-87c0-68b6b72699c7}') { throw 'Wrong UEFI data partition type.' }
             } elseif ($volume.FileSystem -ne 'NTFS' -or -not $p[0].IsActive) { throw 'Wrong BIOS partition type.' }
-            $path = if ($volume.DriveLetter) { [string]$volume.DriveLetter + ':\' } else { $volume.Path }
+            if (-not $volume.DriveLetter) { throw 'The installation volume has no drive letter.' }
+            $path = [string]$volume.DriveLetter + ':\'
             $expected = Get-ChildItem -LiteralPath $env:XMLATOR_AUDIT_FILES -File -Recurse -Force
             foreach ($file in $expected) {
                 $name = $file.FullName.Substring($env:XMLATOR_AUDIT_FILES.Length).TrimStart('\')
